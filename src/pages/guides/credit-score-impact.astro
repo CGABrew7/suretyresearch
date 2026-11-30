@@ -57,7 +57,7 @@ const suretyTen = `${money(suretyPrinted.tenLow)} to ${money(suretyPrinted.tenHi
 const suretyFifty = `${money(suretyPrinted.fiftyLow)} to ${money(suretyPrinted.fiftyHigh)}`;
 
 const lead =
-  'Yes. A score of 620 can still get most license bonds. Bonds Express says standard programs work for a FICO score of 620 or higher. Its approval page prints 2% to 3% for a score of 600 to 649, which includes 620. SuretyBonds.com prints 3% to 5% for a score of 600 to 675, and $300 to $500 a year on a $10,000 bond in that band. Checked November 30, 2026. Bryant Surety Bonds rates from the November 9, 2026 check are omitted here because the cited cost page returned 404 on November 30, 2026.';
+  'Yes. A score of 620 can still get most license bonds. Bonds Express says standard programs work for a FICO score of 620 or higher. Its approval page prints 2% to 3% for a score of 600 to 649, which includes 620. Bryant Surety Bonds prints 2.5% to 5% for other license bonds at a score of 600 to 649. SuretyBonds.com prints 3% to 5% for a score of 600 to 675, and $300 to $500 a year on a $10,000 bond in that band. Checked November 30, 2026.';
 
 const bondExpressMath = `Bonds Express does not print dollar amounts next to the 2% to 3% rate. These amounts are that rate times the bond amount. ${timesLine(10000, 2)} ${timesLine(10000, 3)} A $10,000 bond is ${bondExpressTen} a year on this rate. ${timesLine(50000, 2)} ${timesLine(50000, 3)} A $50,000 bond is ${bondExpressFifty} a year on this rate. The 2% to 3% rate is from the Bonds Express approval page for a score of 600 to 649, which includes 620.`;
 
@@ -65,7 +65,7 @@ const bryantMath = `Bryant Surety Bonds prints 2.5% to 5% as the average rate fo
 
 const suretyMath = `SuretyBonds.com prints 3% to 5% for a score of 600 to 675 on its $30,000 cost page. Its cost guide prints ${suretyTen} for a $10,000 bond and ${suretyFifty} for a $50,000 bond in that same band. ${timesLine(10000, 3)} ${timesLine(10000, 5)} ${timesLine(50000, 3)} ${timesLine(50000, 5)} That multiplication matches the dollars the cost guide prints.`;
 
-const faqAnswer = `${lead} ${bondExpressMath} ${suretyMath}`;
+const faqAnswer = `${lead} ${bondExpressMath} ${bryantMath} ${suretyMath}`;
 
 const rows: {
   provider: string;
@@ -88,6 +88,16 @@ const rows: {
     dollarSourceId: 'bondsexpress-approval',
   },
   {
+    provider: 'Bryant Surety Bonds, other license bonds',
+    band: '600 to 649',
+    rate: '2.5% to 5%',
+    ten: bryantTen,
+    fifty: bryantFifty,
+    basis: 'Calculated from the printed rate',
+    rateSourceId: 'bryant-rates',
+    dollarSourceId: 'bryant-rates',
+  },
+  {
     provider: 'SuretyBonds.com',
     band: '600 to 675',
     rate: '3% to 5%',
@@ -102,6 +112,7 @@ const rows: {
 const sourceIds: PrimarySourceId[] = [
   'bondsexpress-credit',
   'bondsexpress-approval',
+  'bryant-rates',
   'suretybonds-30000',
   'suretybonds-cost',
 ];
@@ -221,7 +232,7 @@ const faqSchema = {
         <p>A licensed desk sets the rate on the file. The bands further down are the premium sketch this site uses. They are separate from these provider rates.</p>
         <h3>Sources</h3>
         <p>
-          Checked {CHECKED_LABEL}. Bonds Express posted the credit-tier page on May 16, 2026 and the approval page on May 22, 2026. SuretyBonds.com titles its cost pages as 2026 guides and does not print a day. The Bryant Surety Bonds cost page used on November 9, 2026 returned 404 on November 30, 2026, so those rates are omitted.
+          Checked {CHECKED_LABEL}. Bonds Express posted the credit-tier page on May 16, 2026 and the approval page on May 22, 2026. Bryant Surety Bonds and SuretyBonds.com title the pages as 2026 guides and do not print a day.
         </p>
         <ul class="source-list">
           {sourceIds.map((id) => {
