@@ -4,8 +4,8 @@ import '../styles/register.css';
 import AuthorBio from '../components/AuthorBio.astro';
 import { SITE } from '../data/site';
 
-const legalDate = '2026-10-19';
-const legalDateLabel = 'October 19, 2026';
+const legalDate = '2026-12-01';
+const legalDateLabel = 'December 1, 2026';
 ---
 
 <Layout
@@ -40,10 +40,11 @@ const legalDateLabel = 'October 19, 2026';
         <li>We count page views with Cloudflare Web Analytics. It sets no cookies and does not follow you across sites. It records the page, referrer, browser type and country, in aggregate.</li>
       </ul>
       <p>Microsoft Clarity is used for anonymous usage analytics.</p>
+      <p>Some pages embed YouTube videos. The embeds use privacy-enhanced mode (youtube-nocookie.com), and cookies are set only once a video is played. YouTube (Google) may set cookies and receive the visitor's IP address and device data when a video loads or plays. Read <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
       <p>This build does not run advertising pixels.</p>
 
       <h2>Cookies</h2>
-      <p>Microsoft Clarity sets first-party cookies (_clck and _clsk) to measure anonymous usage. Cloudflare Web Analytics sets no cookies. No other cookies are set.</p>
+      <p>Microsoft Clarity sets first-party cookies (_clck and _clsk) to measure anonymous usage. Cloudflare Web Analytics sets no cookies. YouTube sets cookies only once an embedded video is played.</p>
 
       <h2>Your choices and requests</h2>
       <p>
