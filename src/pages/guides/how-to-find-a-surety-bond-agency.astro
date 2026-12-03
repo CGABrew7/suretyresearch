@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import '../../styles/register.css';
 import AuthorBio from '../../components/AuthorBio.astro';
-import { LAST_UPDATED, SITE } from '../../data/site';
+import { SITE } from '../../data/site';
 
 const pageTitle = "How to Find a Surety Bond Agency";
 const description = "Name the bond series, open the SuretyResearch register, and read the agency card before you call.";
@@ -13,7 +13,7 @@ const articleSchema = {
   headline: pageTitle,
   description,
   datePublished: "2026-09-28",
-  dateModified: LAST_UPDATED,
+  dateModified: "2026-12-03",
   author: {
     "@type": "Organization",
     name: "SuretyResearch",
@@ -30,7 +30,7 @@ const articleSchema = {
 };
 ---
 
-<Layout register title="How to Find a Surety Bond Agency - SuretyResearch" description={description} canonical={canonicalPath}>
+<Layout register title="How to Find a Surety Bond Agency - SuretyResearch" description={description} canonical={canonicalPath} dateModified="2026-12-03" updatedLabel="December 3, 2026">
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   </Fragment>
@@ -92,7 +92,10 @@ const articleSchema = {
       <p>Colonial Surety Company is in Woodcliff Lake, New Jersey. Open the <a href="/agencies/colonial-surety/">live card</a>. Read years, coverage notes, and any BBB or AM Best cite that card actually shows.</p>
 
       <h3>Merchants Bonding Company</h3>
-      <p>Merchants Bonding Company is in West Des Moines, Iowa. Open the <a href="/agencies/merchants-bonding/">live card</a> and match it to your series before you send a submission.</p>
+      <p>Merchants Bonding Company is in West Des Moines, Iowa. Open the <a href="/agencies/merchants-bonding/">live card</a> and match it to your series before you send a submission. That card also covers affiliate Merchants National Bonding, Inc.</p>
+
+      <h3>American Surety Company</h3>
+      <p>American Surety Company writes commercial surety for appointed agents. Open the <a href="/agencies/american-surety-company/">American Surety Company file</a>. Company ratings and Circular 570 limits are on the <a href="/guides/best-surety-bond-companies/">surety company ratings shortlist</a>.</p>
 
       <h3>Lance Surety Bonds</h3>
       <p>Lance Surety Bonds is in Doylestown, Pennsylvania. Open the <a href="/agencies/lance-surety-bonds/">live card</a>, confirm the series, and use the contact printed on that page.</p>

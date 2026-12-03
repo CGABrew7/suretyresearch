@@ -38,6 +38,13 @@ export interface AgencyRecord {
   sources: { label: string; url: string }[];
   relatedLinks?: { label: string; url: string }[];
   notes: string[];
+  /** Full title tag. Set only when the default rank title is the wrong query. */
+  seoTitle?: string;
+  seoDescription?: string;
+  /** ISO date when this file was rechecked. Other files keep the site stamp. */
+  pageUpdated?: string;
+  pageUpdatedLabel?: string;
+  faqs?: { q: string; a: string }[];
 }
 
 export const SIGNAL_AS_OF = "2026-08-23";
@@ -294,11 +301,12 @@ export const AGENCIES: AgencyRecord[] = [
     kind: "carrier",
     tagline: "Surety-only mutual, West Des Moines, writing since 1933",
     summary:
-      "Merchants is a surety specialist mutual founded in 1933 by E.H. Warner and Merle Milligan. The company publishes an AM Best A (Excellent) rating (A or better since 1958) and writes contract and commercial surety in all 50 states from 6700 Westown Parkway, West Des Moines, Iowa.",
+      "Merchants Bonding Company (Mutual), founded in 1933, writes contract and commercial surety in all 50 states. AM Best affirmed A (Excellent) and revised the outlook to positive on June 4, 2026. The company has published A or better since 1958.",
     detail: [
-      "Merchants’ public materials emphasize that surety is essentially the whole book, not a sideline of a multiline carrier.",
-      "AM Best’s company profile (May 2025 action in the public snippet we reviewed) shows A (Excellent). Outlook language can move; check AM Best for the live view.",
-      "Sold through appointed agents, not as a consumer direct writer in the Colonial/Jet sense.",
+      "Merchants’ public materials emphasize that surety is essentially the whole book, not a sideline of a multiline carrier. The about page says the company employs more than 230 associates and handles business in all 50 states from 6700 Westown Parkway, West Des Moines, Iowa.",
+      "AM Best affirmed the financial strength rating at A (Excellent), long-term issuer credit rating \"a+\" (Excellent), and revised the outlook to positive on June 4, 2026, for Merchants Bonding Company (Mutual) and affiliate Merchants National Bonding, Inc.",
+      "Merchants National Bonding, Inc. is the affiliate stock company. The about page says it was established in 2003 as Nations Bonding Company, renamed in 2012, and writes select contract and commercial surety in 49 states and the District of Columbia, doing business as Merchants National Indemnity Company in California. Circular 570, effective August 1, 2026 and rechecked December 3, 2026, lists a per-bond limit of $4,608,000 for Merchants National Bonding, Inc. (NAIC 11595) and $35,603,000 for the mutual (NAIC 14494).",
+      "On the public SFAA preliminary Top 100 for calendar year 2024, published April 2025, Merchants Bonding Co Group ranks 8th with $260,866,825 of direct premium written. A full SFAA Top 100 for 2026 is not on the public SFAA site. Sold through appointed agents, not as a consumer direct writer in the Colonial or Jet sense. Ratings and the Treasury list are also on the <a href=\"/guides/best-surety-bond-companies/\">surety company ratings shortlist</a>. The lookup is the <a href=\"/agencies/\">agency register</a>.",
     ],
     hqCity: "West Des Moines",
     hqState: "IA",
@@ -313,10 +321,10 @@ export const AGENCIES: AgencyRecord[] = [
       {
         key: "amBest",
         label: "AM Best (company + AM Best profile)",
-        value: "A (Excellent)",
-        source: "Merchants about page; AM Best company profile",
-        sourceUrl: "https://www.merchantsbonding.com/about",
-        asOf: SIGNAL_AS_OF,
+        value: "A (Excellent), positive outlook, affirmed June 4, 2026",
+        source: "AM Best, June 4, 2026 release; Merchants about page",
+        sourceUrl: "https://news.ambest.com/PR/PressContent.aspx?altsrc=149&refnum=37378",
+        asOf: "2026-12-03",
       },
       {
         key: "years",
@@ -324,7 +332,7 @@ export const AGENCIES: AgencyRecord[] = [
         value: "1933 (Warner / Milligan)",
         source: "Merchants Bonding: About",
         sourceUrl: "https://www.merchantsbonding.com/about",
-        asOf: SIGNAL_AS_OF,
+        asOf: "2026-12-03",
       },
       {
         key: "states",
@@ -332,14 +340,20 @@ export const AGENCIES: AgencyRecord[] = [
         value: "All 50 states (company-published)",
         source: "Merchants Bonding: About",
         sourceUrl: "https://www.merchantsbonding.com/about",
-        asOf: SIGNAL_AS_OF,
+        asOf: "2026-12-03",
       },
     ],
     sources: [
       { label: "Merchants Bonding: About", url: "https://www.merchantsbonding.com/about" },
-      { label: "AM Best company profile", url: "https://ratings.ambest.com/CompanyProfile.aspx?ambnum=594" },
+      { label: "AM Best, outlook revised to positive, June 4, 2026", url: "https://news.ambest.com/PR/PressContent.aspx?altsrc=149&refnum=37378" },
+      { label: "Treasury Circular 570, list of certified companies", url: "https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" },
+      { label: "SFAA Top 100 Writers of Surety Bonds, calendar year 2024 preliminary, April 2025", url: "https://surety.org/wp-content/uploads/2025/04/2024-Surety-Top-100-PreliminaryWebsite.pdf" },
     ],
     notes: [],
+    seoDescription:
+      "Merchants Bonding writes surety in all 50 states. AM Best affirmed A (Excellent), outlook positive, June 4, 2026. Affiliate: Merchants National Bonding.",
+    pageUpdated: "2026-12-03",
+    pageUpdatedLabel: "December 3, 2026",
   },
   {
     slug: "travelers-surety",
@@ -640,15 +654,18 @@ export const AGENCIES: AgencyRecord[] = [
     kind: "carrier",
     tagline: "Indianapolis commercial surety: 1993, all 50 states, Core Specialty",
     summary:
-      "American Surety Company (Indianapolis) writes commercial surety for independent agents in all 50 states and has been in business since 1993. Core Specialty completed its acquisition in 2024. ASC’s own FAQ publishes an AM Best A (Excellent) financial-strength rating; AM Best’s public profile (9 Oct 2025 snippet) shows A (Excellent) on the Core Specialty group rating unit.",
+      "American Surety Company writes commercial surety for independent agents in all 50 states and has been in business since 1993. AM Best affirmed its financial strength rating at A (Excellent), stable outlook, on October 8, 2026. Treasury Circular 570 lists a per-bond limit of $49,382,000.",
     detail: [
-      "Do not confuse this commercial writer with bail-only brands that share similar names. ASC also has a historic bail division; their commercial FAQ is the source for the 50-state commercial claim.",
-      "Core Specialty is the parent to confirm on appointment paperwork.",
+      "Since 2024, American Surety Company has been a division of Core Specialty Insurance Holdings, Inc. Core Specialty's ratings page, status as of October 9, 2026, lists American Surety Company at A with a stable outlook, financial size category XIII, and equity of $494 million as of December 31, 2025.",
+      "The commercial FAQ is the source for the 50-state claim. It names fidelity, license and permit, notary, probate, and public official bonds, written through appointed agents. Bail is a sister company at asc-usi.com. Do not confuse this commercial writer with bail-only brands that share similar names.",
+      "Circular 570, effective August 1, 2026 and rechecked December 3, 2026, lists NAIC 31380 at 250 East 96th Street, Suite 202, Indianapolis, IN 46240, phone 317-875-8700, with a per-bond underwriting limitation of $49,382,000 and surety licenses in all 50 states and the District of Columbia.",
+      "The rating, the Treasury limit, and the injunction bonds this company names are on the <a href=\"/guides/best-surety-bond-companies/\">surety company ratings shortlist</a>. Merchants Bonding is a separate mutual on the <a href=\"/agencies/merchants-bonding/\">Merchants card</a>. The full lookup is the <a href=\"/agencies/\">agency register</a>. Court and injunction forms are on the <a href=\"/bonds/court/\">court bond page</a>.",
     ],
     hqCity: "Indianapolis",
     hqState: "IN",
     address: "250 East 96th Street, Suite 202, Indianapolis, IN 46240",
     website: "https://www.american-surety.com",
+    phone: "317-875-8700",
     foundedYear: 1993,
     servesNationwide: true,
     knownStates: [],
@@ -657,11 +674,11 @@ export const AGENCIES: AgencyRecord[] = [
     signals: [
       {
         key: "amBest",
-        label: "AM Best (company FAQ + AM Best profile)",
-        value: "A (Excellent): group / company-published",
-        source: "ASC FAQ; AM Best company profile",
-        sourceUrl: "https://www.american-surety.com/faq/",
-        asOf: SIGNAL_AS_OF,
+        label: "AM Best (affirmation + company FAQ)",
+        value: "A (Excellent), stable, affirmed October 8, 2026",
+        source: "AM Best, October 8, 2026 release; ASC FAQ",
+        sourceUrl: "https://news.ambest.com/NewsContent.aspx?altsrc=23&refnum=277934",
+        asOf: "2026-12-03",
       },
       {
         key: "years",
@@ -669,7 +686,7 @@ export const AGENCIES: AgencyRecord[] = [
         value: "1993",
         source: "American Surety Company FAQ",
         sourceUrl: "https://www.american-surety.com/faq/",
-        asOf: SIGNAL_AS_OF,
+        asOf: "2026-12-03",
       },
       {
         key: "states",
@@ -677,14 +694,40 @@ export const AGENCIES: AgencyRecord[] = [
         value: "All 50 states (company-published)",
         source: "American Surety Company FAQ",
         sourceUrl: "https://www.american-surety.com/faq/",
-        asOf: SIGNAL_AS_OF,
+        asOf: "2026-12-03",
       },
     ],
     sources: [
-      { label: "ASC FAQ", url: "https://www.american-surety.com/faq/" },
-      { label: "AM Best company profile", url: "https://ratings.ambest.com/companyprofile.aspx?ambnum=2557" },
+      { label: "American Surety Company FAQ", url: "https://www.american-surety.com/faq/" },
+      { label: "AM Best affirms Core Specialty members, October 8, 2026", url: "https://news.ambest.com/NewsContent.aspx?altsrc=23&refnum=277934" },
+      { label: "AM Best disclosure, American Surety Company", url: "https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=2557&PCA=0" },
+      { label: "Core Specialty ratings, status as of October 9, 2026", url: "https://corespecialty.com/about-us/our-ratings/" },
+      { label: "Treasury Circular 570, list of certified companies", url: "https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" },
     ],
     notes: [],
+    seoTitle: "American Surety Company | SuretyResearch",
+    seoDescription:
+      "American Surety Company writes commercial surety in all 50 states. AM Best affirmed A (Excellent) on October 8, 2026. Circular 570 limit: $49,382,000.",
+    pageUpdated: "2026-12-03",
+    pageUpdatedLabel: "December 3, 2026",
+    faqs: [
+      {
+        q: "What is American Surety Company?",
+        a: "American Surety Company writes commercial surety for independent agents in all 50 states and has been in business since 1993. Since 2024 it has been a division of Core Specialty Insurance Holdings, Inc.",
+      },
+      {
+        q: "What is American Surety Company's AM Best rating?",
+        a: "AM Best affirmed the financial strength rating at A (Excellent) and the long-term issuer credit rating at \"a\" (Excellent) on October 8, 2026, with a stable outlook. The company FAQ also publishes both ratings as A (Excellent). Core Specialty's ratings page, status as of October 9, 2026, lists financial size category XIII and equity of $494 million as of December 31, 2025.",
+      },
+      {
+        q: "What is American Surety Company's Treasury limit?",
+        a: "Treasury Circular 570 lists a per-bond underwriting limitation of $49,382,000 for American Surety Company, NAIC 31380. That figure is on the list effective August 1, 2026, rechecked December 3, 2026, with surety licenses in all 50 states and the District of Columbia.",
+      },
+      {
+        q: "Can I buy a bond on the American Surety Company website?",
+        a: "No. American Surety Company writes through appointed agents. Bond IT and Bill IT are tools for those agents, not a public checkout. The commercial book includes license and permit, notary, probate, and public official bonds. Injunction bonds are named on the company court page and on the <a href=\"/guides/best-surety-bond-companies/\">surety company ratings shortlist</a>.",
+      },
+    ],
   },
   {
     slug: "philadelphia-insurance",

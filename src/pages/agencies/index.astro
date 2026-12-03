@@ -8,21 +8,87 @@ import { STATES } from '../../data/states';
 
 const ranked = rankedDirectory();
 const ifi = ranked[0];
+
+const faqs = [
+  {
+    q: "How do I look up a surety bond company?",
+    a: "Use the state, bond series, and name filters on this page. Each card shows the public signals, the date, and the source. Company ratings and Treasury Circular 570 limits for the larger writers are on the surety company ratings shortlist.",
+  },
+  {
+    q: "What is Merchants Bonding?",
+    a: "Merchants Bonding Company (Mutual) is a surety mutual founded in 1933. It writes contract and commercial surety in all 50 states. AM Best affirmed A (Excellent) and revised the outlook to positive on June 4, 2026. Circular 570 lists a per-bond limit of $35,603,000. On the public SFAA preliminary Top 100 for calendar year 2024, Merchants Bonding Co Group ranks 8th.",
+  },
+  {
+    q: "What is Merchants National Bonding, Inc.?",
+    a: "Merchants National Bonding, Inc. is the affiliate stock company of Merchants Bonding. The company about page says it was established in 2003 as Nations Bonding Company, renamed in 2012, and writes select contract and commercial surety in 49 states and the District of Columbia, doing business as Merchants National Indemnity Company in California. Circular 570 lists a per-bond limit of $4,608,000.",
+  },
+  {
+    q: "Who writes nationwide commercial surety?",
+    a: "American Surety Company and Merchants Bonding Company (Mutual) both publish commercial surety in all 50 states. Nationwide Corp Group is 10th on the public SFAA preliminary Top 100 for calendar year 2024. The Nationwide Surety file is a separate card on this register.",
+  },
+  {
+    q: "What is a surety consultant?",
+    a: "A surety consultant advises on a bond program. This register is the lookup of agencies and carriers that place or sign the bond. Name the series, then open the card, using the how to find a surety bond agency guide.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.q,
+    acceptedAnswer: { "@type": "Answer", text: faq.a },
+  })),
+};
 ---
 
 <Layout
   register
-  title="Agency register | SuretyResearch"
-  description="Ranked directory of surety agencies and carriers, ordered by cited BBB, AM Best, years, coverage, and bond-series breadth."
+  title="Surety Bond Lookup | SuretyResearch"
+  description="Look up surety agencies and carriers, including Merchants Bonding and Merchants National Bonding, for nationwide commercial surety."
+  dateModified="2026-12-03"
+  updatedLabel="December 3, 2026"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
   <section class="page-hero">
     <div class="wrap">
       <p class="kicker">The register · {ranked.length} desks</p>
       <h1>Agencies and carriers, in the order we will defend.</h1>
       <p>
-        Every name is sorted by the public-signal score printed on the card. Integrity First Insurance carries the Cornerstone Network Preferred Partner label and is scored on the same rule. The rules are on the <a href="/methodology/">methodology</a> page.
+        Every name is sorted by the public-signal score printed on the card. Integrity First Insurance carries the Cornerstone Network Preferred Partner label and is scored on the same rule. The rules are on the <a href="/methodology/">methodology</a> page. Filter by state, bond series, or name to look up a company.
       </p>
       <AuthorBio />
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap prose">
+      <h2>Surety bond lookup</h2>
+      <p>Use the filters to look up a surety agency or carrier by state, bond series, or name. Ratings and Treasury Circular 570 limits for the larger writers are on the <a href="/guides/best-surety-bond-companies/">surety company ratings shortlist</a>. The call steps are in <a href="/guides/how-to-find-a-surety-bond-agency/">how to find a surety bond agency</a>.</p>
+
+      <h2>Nationwide commercial surety</h2>
+      <p><a href="/agencies/american-surety-company/">American Surety Company</a> writes commercial surety for independent agents in all 50 states. AM Best affirmed A (Excellent), stable outlook, on October 8, 2026, and Circular 570 lists a per-bond limit of $49,382,000. <a href="/agencies/merchants-bonding/">Merchants Bonding Company (Mutual)</a> writes contract and commercial surety in all 50 states. The Circular 570 limits on this page were rechecked December 3, 2026. Commercial surety is the bond. The <a href="/guides/bond-vs-insurance/">bonds versus insurance guide</a> separates the bond from an insurance policy.</p>
+      <p>Nationwide Corp Group is 10th on the public <a href="https://surety.org/wp-content/uploads/2025/04/2024-Surety-Top-100-PreliminaryWebsite.pdf">SFAA Top 100 for calendar year 2024</a> (preliminary, April 2025), with $207,342,742 of direct premium written. That group line is not the same record as the <a href="/agencies/nationwide-surety/">Nationwide Surety</a> card. A full SFAA Top 100 for 2026 is not on the public SFAA site.</p>
+
+      <h2>Merchants Bonding and Merchants National Bonding</h2>
+      <p>Merchants Bonding Company (Mutual) was founded in 1933 and has published an AM Best rating of A or better since 1958. AM Best affirmed A (Excellent) and revised the outlook to positive on June 4, 2026. Circular 570, effective August 1, 2026, lists a per-bond limit of $35,603,000 (NAIC 14494). On that same SFAA preliminary list, Merchants Bonding Co Group ranks 8th, with $260,866,825 of direct premium written. Open the <a href="/agencies/merchants-bonding/">Merchants Bonding card</a>.</p>
+      <p>Merchants National Bonding, Inc. is the affiliate stock company. The <a href="https://www.merchantsbonding.com/about">company about page</a> says it was established in 2003 as Nations Bonding Company, renamed in 2012, and writes select contract and commercial surety in 49 states and the District of Columbia, doing business as Merchants National Indemnity Company in California. <a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies">Circular 570</a> lists a per-bond limit of $4,608,000 (NAIC 11595). The same June 4, 2026 AM Best action covers the affiliate.</p>
+
+      <h2>Surety consultants</h2>
+      <p>A surety consultant advises on a bond program. This register is the lookup of the agencies and carriers that place or sign the bond. Name the series first, then open the card, using <a href="/guides/how-to-find-a-surety-bond-agency/">how to find a surety bond agency</a>.</p>
+
+      <h2>FAQ</h2>
+      <div class="faq-stack">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary class="faq-q">{faq.q}<span aria-hidden="true">+</span></summary>
+            <div class="faq-a"><p>{faq.a}</p></div>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

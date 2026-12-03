@@ -2,11 +2,12 @@
 import Layout from '../../layouts/Layout.astro';
 import '../../styles/register.css';
 import AuthorBio from '../../components/AuthorBio.astro';
-import { LAST_UPDATED, SITE } from '../../data/site';
+import { SITE } from '../../data/site';
 
-const pageTitle = "Best Surety Bond Companies in 2026: the buyer's shortlist";
+const pageTitle = "Surety Bond Company Ratings, 2026";
+const pageUpdated = "2026-12-03";
 const description =
-  "Travelers Casualty and Surety Company of America leads this 2026 shortlist on an AM Best A++ rating, affirmed August 21, 2026, and a Treasury Circular 570 per-bond limit of $237,089,000.";
+  "Surety bond company ratings, Circular 570 limits, and writers of commercial, license, and injunction bonds. Public SFAA Top 100: 2024 preliminary.";
 const canonicalPath = "/guides/best-surety-bond-companies/";
 const pageUrl = new URL(canonicalPath, SITE.url).toString();
 
@@ -41,7 +42,31 @@ const faqs = [
   },
   {
     q: "How current are the ratings and Treasury limits on this page?",
-    a: "The Treasury figures are from Circular 570 effective August 1, 2026, and the AM Best actions cited here were affirmed or upgraded from December 3, 2025 through October 8, 2026. Ratings and limits change. Open the linked AM Best disclosure and the Treasury list before you rely on a figure in a bid.",
+    a: "The Treasury figures are from Circular 570 effective August 1, 2026, rechecked December 3, 2026, with no supplemental change for the six companies on this page. The AM Best actions cited here run from the December 3, 2025 Western Surety upgrade through the October 8, 2026 American Surety affirmation. A June 22, 2026 rating review left Western Surety at A+ (Superior), stable.",
+  },
+  {
+    q: "What is the SFAA Top 100 surety list for 2026?",
+    a: "A full SFAA Top 100 for 2026 is not on the public SFAA site. The newest public file is the April 2025 preliminary Top 100 for calendar year 2024. On that list Liberty Mutual Group ranks first and Travelers Bond ranks second by direct premium written. SFAA's research page says the ongoing Top 100 Writers report is a member download.",
+  },
+  {
+    q: "Which companies sell surety and injunction bonds?",
+    a: "Travelers Casualty and Surety Company of America, American Surety Company, and Colonial Surety Company name injunction bonds in the sources used on this page. Travelers lists injunction with appeal, attachment, and replevin. American Surety lists injunction with replevin and attachment. Colonial lists injunction on its court and fiduciary page. The American Surety register file is the <a href=\"/agencies/american-surety-company/\">American Surety Company card</a>.",
+  },
+  {
+    q: "Where are surety bond company ratings published?",
+    a: "AM Best publishes the financial strength rating. This page cites the letter, the outlook, and the action date for each company, and links the disclosure or the company page that prints the rating. The Treasury limit beside the rating is from Circular 570, not from AM Best.",
+  },
+  {
+    q: "Who are the largest surety bond companies?",
+    a: "On the public SFAA preliminary list for calendar year 2024, the largest writers by direct premium written are Liberty Mutual Group, Travelers Bond, Zurich Insurance Group, CNA Surety Group, and Chubb Ltd. That premium order is not the order of the shortlist below. The shortlist sorts the AM Best letter, then the Circular 570 per-bond limit.",
+  },
+  {
+    q: "Where is a list of surety bond companies?",
+    a: "Treasury Circular 570 is the federal list of certified surety companies. This page lists six of those companies with ratings and per-bond limits. The <a href=\"/agencies/\">agency register</a> is the lookup for agencies and carriers on this site.",
+  },
+  {
+    q: "What are popular commercial surety bonds?",
+    a: "Commercial surety named on this page includes license and permit bonds, mortgage broker and mortgage lender bonds, court bonds (including injunction), and public official bonds. Contract surety, meaning bid, performance, and payment bonds, is a separate book named by Travelers, Western Surety, Old Republic, Merchants, and Colonial.",
   },
 ];
 
@@ -80,7 +105,7 @@ const schema = {
       headline: pageTitle,
       description,
       datePublished: "2026-10-13",
-      dateModified: LAST_UPDATED,
+      dateModified: pageUpdated,
       author: {
         "@type": "Organization",
         name: "SuretyResearch",
@@ -127,6 +152,8 @@ const schema = {
   canonical={canonicalPath}
   feeder
   includeSchema={false}
+  dateModified={pageUpdated}
+  updatedLabel="December 3, 2026"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -140,7 +167,7 @@ const schema = {
     <div class="wrap">
       <p class="kicker">Buyer's shortlist</p>
       <h1>{pageTitle}</h1>
-      <p class="dates">Last updated October 14, 2026.</p>
+      <p class="dates">Last updated December 3, 2026.</p>
       <AuthorBio />
     </div>
   </section>
@@ -148,10 +175,13 @@ const schema = {
   <section class="section section-tight">
     <div class="wrap prose">
       <p class="intro">
-        Travelers Casualty and Surety Company of America leads this shortlist. AM Best affirmed its financial strength rating at A++ (Superior) on August 21, 2026, and Treasury Circular 570, effective August 1, 2026, lists a per-bond underwriting limitation of $237,089,000. The names under it follow those two published figures, rating letter first and Treasury limit second. Use the table before you ask for a quote. This file compares the best surety bond companies on rating, Treasury limit, state licenses, bond types, and online issue.
+        Travelers Casualty and Surety Company of America leads this shortlist. AM Best affirmed its financial strength rating at A++ (Superior) on August 21, 2026, and Treasury Circular 570, effective August 1, 2026, lists a per-bond underwriting limitation of $237,089,000. Those limits were rechecked December 3, 2026 against the current certified-companies list, and those six per-bond limits are unchanged. The names under it follow those two published figures, rating letter first and Treasury limit second. Use the table before you ask for a quote. This file compares surety bond company ratings, Treasury limits, state licenses, bond types, and online issue.
       </p>
       <p>
-        If you are pricing the bond before you pick the company, open the <a href="/bonds/license-permit/">license and permit bond guide</a> for this site's published face amounts and premium bands. Credit tiers that change the rate are on the <a href="/guides/credit-score-impact/">credit and premium guide</a>.
+        The public SFAA Top 100 for 2026 is not posted. The newest public file is the April 2025 preliminary list for calendar year 2024. Liberty Mutual Group is first on that list and Travelers Bond is second. The six names below are ordered by rating letter, then by the Circular 570 limit, not by that premium rank.
+      </p>
+      <p>
+        If you are pricing the bond before you pick the company, open the <a href="/bonds/license-permit/">license and permit bond guide</a> for this site's published face amounts and premium bands. Credit tiers that change the rate are on the <a href="/guides/credit-score-impact/">credit and premium guide</a>. Company files for names on this list are in the <a href="/agencies/">surety bond lookup</a>. The call steps are in <a href="/guides/how-to-find-a-surety-bond-agency/">how to find a surety bond agency</a>.
       </p>
 
       <aside class="cert guide-cta">
@@ -211,7 +241,87 @@ const schema = {
           </tr>
         </tbody>
       </table>
-      <p>AM Best ratings and Circular 570 limits on this page were drawn from the sources already cited below, including the list effective August 1, 2026. Ratings and limits change. Open the linked AM Best disclosure and the <a href="https://www.fiscal.treasury.gov/surety-bonds/circular-570.html">Treasury Circular 570</a> list before you rely on a figure in a bid.</p>
+      <p>AM Best ratings and Circular 570 limits on this page were drawn from the sources already cited below, including the list effective August 1, 2026, rechecked December 3, 2026. The linked AM Best disclosures and the <a href="https://www.fiscal.treasury.gov/surety-bonds/circular-570.html">Treasury Circular 570</a> list are the records for each figure.</p>
+
+      <h2>SFAA Top 100 surety writers</h2>
+      <p>A full SFAA Top 100 for 2026 is not on the public SFAA site. <a href="https://surety.org/research-resources/research-statistics/">SFAA's research page</a> says the Top 100 Writers report is a member download. The newest public file is the <a href="https://surety.org/wp-content/uploads/2025/04/2024-Surety-Top-100-PreliminaryWebsite.pdf">April 2025 preliminary Top 100</a> for calendar year 2024. Direct premium written on that file, for the groups that also sit on or next to this shortlist:</p>
+      <div class="table-scroll">
+        <table class="table">
+          <caption class="kicker" style="text-align:left;padding-bottom:8px">SFAA preliminary, calendar year 2024, published April 2025. Direct premium written.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Group</th>
+              <th scope="col">Direct premium written</th>
+              <th scope="col">Market share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <th scope="row">Liberty Mutual Group</th>
+              <td>$1,367,033,436</td>
+              <td>12.8%</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <th scope="row">Travelers Bond</th>
+              <td>$1,363,718,752</td>
+              <td>12.8%</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <th scope="row">Zurich Insurance Group</th>
+              <td>$718,931,861</td>
+              <td>6.7%</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <th scope="row">CNA Surety Group</th>
+              <td>$678,197,257</td>
+              <td>6.3%</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <th scope="row">Chubb Ltd</th>
+              <td>$558,405,347</td>
+              <td>5.2%</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <th scope="row">Merchants Bonding Co Group</th>
+              <td>$260,866,825</td>
+              <td>2.4%</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <th scope="row">Nationwide Corp Group</th>
+              <td>$207,342,742</td>
+              <td>1.9%</td>
+            </tr>
+            <tr>
+              <td>20</td>
+              <th scope="row">Old Republic Group</th>
+              <td>$147,266,606</td>
+              <td>1.4%</td>
+            </tr>
+            <tr>
+              <td>69</td>
+              <th scope="row">Core Specialty Insurance Holdings Group</th>
+              <td>$11,466,043</td>
+              <td>0.1%</td>
+            </tr>
+            <tr>
+              <td>70</td>
+              <th scope="row">Colonial Surety Co</th>
+              <td>$10,302,065</td>
+              <td>0.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>That premium order is not the order of the shortlist. The shortlist sorts the AM Best letter, then the August 1, 2026 Circular 570 per-bond limit. Core Specialty's line is the group. It is not a separate rank for <a href="/agencies/american-surety-company/">American Surety Company</a>. Merchants Bonding Co Group is the group line, and the mutual and <a href="/agencies/merchants-bonding/">Merchants National Bonding, Inc.</a> are separate Circular 570 companies. Ranks 6, 7, and 9, and every other group, are in the SFAA file.</p>
+
       <h2>Key Takeaways</h2>
       <p>Travelers Casualty and Surety Company of America leads this file on an AM Best A++ (Superior) rating, affirmed August 21, 2026, and a Circular 570 per-bond limit of $237,089,000.</p>
       <ul>
@@ -272,11 +382,11 @@ const schema = {
 
       <h3>2. Western Surety Company, best for license and permit bonds through appointed agents</h3>
       <div class="pick">
-        <p>Western Surety Company, NAIC 13188, is second. AM Best shows A+ (Superior), financial size category XIV ($1.50 billion to less than $2.00 billion), outlook stable, upgraded December 3, 2025. The disclosure calls the group the fourth-largest U.S. surety carrier, writing from very small commercial bonds to large contract bonds, with facilities in all 50 states, Canada, and Puerto Rico. AM Best's initial rating date of June 30, 1922 is a rating-history date, not a founding year.</p>
+        <p>Western Surety Company, NAIC 13188, is second. AM Best shows A+ (Superior), financial size category XIV ($1.50 billion to less than $2.00 billion), outlook stable, upgraded December 3, 2025. An AM Best rating review dated June 22, 2026 left that A+ (Superior) rating and stable outlook unchanged. The disclosure calls the group the fourth-largest U.S. surety carrier, writing from very small commercial bonds to large contract bonds, with facilities in all 50 states, Canada, and Puerto Rico. AM Best's initial rating date of June 30, 1922 is a rating-history date, not a founding year. This is the U.S. company at NAIC 13188, not a separate Western Surety company in Canada.</p>
         <p>Circular 570 lists a per-bond limit of $148,124,000 and surety licenses in all 50 states, the District of Columbia, and Puerto Rico. A 2011 CNA release said about 37,000 independent agencies and named Western Surety as the principal subsidiary. That count is from 2011.</p>
         <p>CNA's commercial page says it is one of the largest writers of license and permit bonds and that appointed agents can instant-issue many of them on bONdLINE. The same page lists bid, performance, payment, and supply bonds, court bonds, and regulatory and tax bonds, and it supports qualified corporate commercial risks from $1,000,000 to $500,000,000. Form 10 also covers probate and fiduciary bonds. Money transmitter and mortgage bonds are not named.</p>
         <p><strong>Best suited for:</strong> Use Western Surety paper when an appointed agent needs license and permit bonds, or a contract bond, from an A+ company with a Circular 570 limit of $148,124,000. Plan on bONdLINE or a signed application, not a principal checkout.</p>
-        <p>Source: <a href="https://www.cnasurety.com/products/commercial-bonds" target="_blank" rel="noopener">CNA Surety commercial bonds</a>, <a href="https://www.cnasurety.com/agent-broker-services/bondline" target="_blank" rel="noopener">bONdLINE</a>, <a href="https://www.cnasurety.com/applications-downloads/bond-applications" target="_blank" rel="noopener">Form 10</a>, <a href="https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=974&PCA=0" target="_blank" rel="noopener">AM Best disclosure</a>, <a href="https://ratings.ambest.com/CompanyProfile.aspx?ambnum=974" target="_blank" rel="noopener">AM Best profile</a>, <a href="https://investor-relations.cna.com/news/news-details/2011/CNA-and-CNA-Surety-Sign-Definitive-Agreement-for-CNA-to-Acquire-Public-Minority-Stake-in-CNA-Surety-for-2655-Per-Share/default.aspx" target="_blank" rel="noopener">CNA 2011 release</a>, <a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" target="_blank" rel="noopener">Circular 570</a>.</p>
+        <p>Source: <a href="https://www.cnasurety.com/products/commercial-bonds" target="_blank" rel="noopener">CNA Surety commercial bonds</a>, <a href="https://www.cnasurety.com/agent-broker-services/bondline" target="_blank" rel="noopener">bONdLINE</a>, <a href="https://www.cnasurety.com/applications-downloads/bond-applications" target="_blank" rel="noopener">Form 10</a>, <a href="https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=974&PCA=0" target="_blank" rel="noopener">AM Best disclosure</a>, <a href="https://ratings.ambest.com/CompanyProfile.aspx?ambnum=974" target="_blank" rel="noopener">AM Best profile</a>, <a href="https://ratings.ambest.com/RatingReview.aspx?AltNum=469974&AltSrc=4&ambnum=18214" target="_blank" rel="noopener">AM Best rating review, June 22, 2026</a>, <a href="https://investor-relations.cna.com/news/news-details/2011/CNA-and-CNA-Surety-Sign-Definitive-Agreement-for-CNA-to-Acquire-Public-Minority-Stake-in-CNA-Surety-for-2655-Per-Share/default.aspx" target="_blank" rel="noopener">CNA 2011 release</a>, <a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" target="_blank" rel="noopener">Circular 570</a>.</p>
       </div>
 
       <h3>3. Old Republic Surety Company, best for contractor performance and payment bonds</h3>
@@ -290,16 +400,16 @@ const schema = {
 
       <h3>4. American Surety Company, best for commercial license, permit, and court bonds through independent agents</h3>
       <div class="pick">
-        <p>American Surety Company, NAIC 31380, is fourth. The FAQ says the financial strength rating is A (Excellent), the long-term issuer credit rating is "A" (Excellent), commercial surety is written in all 50 states, and the company has been in business since 1993. AM Best's disclosure shows a group rating of A (Excellent), size category XIII ($1.25 billion to less than $1.50 billion), outlook stable, affirmed October 8, 2026. A bail-side about page says the company has been a division of Core Specialty Insurance Holdings, Inc. since May 31, 2024. This section uses the commercial license, permit, probate, and court pages.</p>
+        <p>American Surety Company, NAIC 31380, is fourth. The FAQ says the financial strength rating is A (Excellent), the long-term issuer credit rating is "A" (Excellent), commercial surety is written in all 50 states, and the company has been in business since 1993. AM Best's disclosure shows a group rating of A (Excellent), size category XIII ($1.25 billion to less than $1.50 billion), outlook stable, affirmed October 8, 2026. Core Specialty's ratings page, status as of October 9, 2026, lists the same A rating, financial size category XIII, and equity of $494 million as of December 31, 2025. The commercial FAQ says the company has been a division of Core Specialty Insurance Holdings, Inc. since 2024. The register file is the <a href="/agencies/american-surety-company/">American Surety Company card</a>. This section uses the commercial license, permit, probate, and court pages.</p>
         <p>Circular 570 lists a per-bond limit of $49,382,000 and surety licenses in all 50 states and the District of Columbia. Bonds are written through independent agents. The portfolio includes license and permit, notary, probate and court, and public official bonds. License examples include auto dealer, contractor license, and collection agency. Probate covers administrators and guardians. Plaintiff court bonds include replevin, attachment, and injunction. The FAQ's "150+ years" line is combined team experience, not a second founding date.</p>
         <p><strong>Best suited for:</strong> Use an appointed American Surety agent for a commercial license, permit, probate, or plaintiff court bond when you want a cited A rating and a Circular 570 limit of $49,382,000.</p>
-        <p>Source: <a href="https://www.american-surety.com/faq/" target="_blank" rel="noopener">American Surety FAQ</a>, <a href="https://www.american-surety.com/surety-bonds/license-permit-bonds/" target="_blank" rel="noopener">license and permit</a>, <a href="https://www.american-surety.com/surety-bonds/probate-court-bonds/" target="_blank" rel="noopener">probate and court</a>, <a href="https://www.asc-usi.com/about-us/" target="_blank" rel="noopener">company about page</a>, <a href="https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=2557&PCA=0" target="_blank" rel="noopener">AM Best disclosure</a>, <a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" target="_blank" rel="noopener">Circular 570</a>.</p>
+        <p>Source: <a href="https://www.american-surety.com/faq/" target="_blank" rel="noopener">American Surety FAQ</a>, <a href="https://www.american-surety.com/surety-bonds/license-permit-bonds/" target="_blank" rel="noopener">license and permit</a>, <a href="https://www.american-surety.com/surety-bonds/probate-court-bonds/" target="_blank" rel="noopener">probate and court</a>, <a href="https://corespecialty.com/about-us/our-ratings/" target="_blank" rel="noopener">Core Specialty ratings</a>, <a href="https://news.ambest.com/NewsContent.aspx?altsrc=23&refnum=277934" target="_blank" rel="noopener">AM Best October 8, 2026 release</a>, <a href="https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=2557&PCA=0" target="_blank" rel="noopener">AM Best disclosure</a>, <a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" target="_blank" rel="noopener">Circular 570</a>.</p>
       </div>
 
       <h3>5. Merchants Bonding Company (Mutual), best for contractor bid bonds with published instant approval</h3>
       <div class="pick">
         <p>Merchants Bonding Company (Mutual), NAIC 14494, is fifth. AM Best shows A (Excellent), size category IX ($250 million to less than $500 million), outlook positive, affirmed June 4, 2026. The about page says the rating has been A or better since 1958, the company was founded in 1933, it handles business in all 50 states, and it employs more than 230 associates. AM Best says approximately 96% of premium is surety, licenses cover 50 states and the District of Columbia, and distribution is exclusively through independent agents.</p>
-        <p>Circular 570 lists a per-bond limit of $35,603,000 for the mutual, with licenses in all 50 states and the District of Columbia. Affiliate Merchants National Bonding, Inc., NAIC 11595, has its own limit of $4,608,000. The table uses the mutual.</p>
+        <p>Circular 570 lists a per-bond limit of $35,603,000 for the mutual, with licenses in all 50 states and the District of Columbia. Affiliate Merchants National Bonding, Inc., NAIC 11595, has its own limit of $4,608,000. The about page says that affiliate writes in 49 states and the District of Columbia and does business as Merchants National Indemnity Company in California. The table uses the mutual. The register file is the <a href="/agencies/merchants-bonding/">Merchants Bonding card</a>.</p>
         <p>The about page calls the company a source for commercial and contract surety. The e-bid page says qualifying accounts can get instant approval in minutes without financial statements, and that those bonds are accepted on public work because the company is Treasury-listed.</p>
         <p><strong>Best suited for:</strong> Ask a Merchants agent for a contract account when you want published e-bid approval for qualifying bids, an A rating, and the mutual's Circular 570 limit of $35,603,000. Confirm whether the mutual or affiliate Merchants National Bonding will sign, because the Treasury limits differ.</p>
         <p>Source: <a href="https://www.merchantsbonding.com/about" target="_blank" rel="noopener">Merchants about</a>, <a href="https://www.merchantsbonding.com/talk-surety-to-me/e-bid-bond-instant-approval" target="_blank" rel="noopener">e-bid instant approval</a>, <a href="https://ratings.ambest.com/DisclosurePDF.aspx?AMBNum=594&PCA=0" target="_blank" rel="noopener">AM Best disclosure</a>, <a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" target="_blank" rel="noopener">Circular 570</a>.</p>
@@ -343,7 +453,7 @@ const schema = {
             </tr>
             <tr>
               <th scope="row">Western Surety Company</th>
-              <td>A+ (Superior), stable, upgraded December 3, 2025</td>
+              <td>A+ (Superior), stable, upgraded December 3, 2025. Rating review June 22, 2026: unchanged.</td>
               <td>$148,124,000 per bond</td>
               <td>50 states, DC, and PR. AM Best also names Canada.</td>
               <td>License and permit, contract (bid, performance, payment, supply), court, probate and fiduciary, regulatory and tax</td>
@@ -467,7 +577,7 @@ const schema = {
       </div>
 
       <h2>Sources</h2>
-      <p>The per-bond limits in the table are from U.S. Treasury Circular 570 effective August 1, 2026. AM Best dates are the actions linked under each company.</p>
+      <p>The per-bond limits in the table are from U.S. Treasury Circular 570 effective August 1, 2026. They were rechecked December 3, 2026 on the current certified-companies list, including the Excel that folds in supplemental changes. These six companies had no supplemental change. AM Best dates are the actions linked under each company. The SFAA premiums are from the April 2025 preliminary Top 100 for calendar year 2024.</p>
       <ul class="source-list">
         <li><a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/list-certified-companies" target="_blank" rel="noopener">Bureau of the Fiscal Service, List of Certified Companies, Circular 570 effective August 1, 2026</a></li>
         <li><a href="https://fiscal.treasury.gov/about-us/doing-business-with-fiscal-service/surety-bonds/circular-570" target="_blank" rel="noopener">Bureau of the Fiscal Service, Department Circular 570 notes, including the per-bond rule and 31 CFR 223.10 and 223.11</a></li>
@@ -495,6 +605,12 @@ const schema = {
         <li><a href="https://colonialsurety.com/about/" target="_blank" rel="noopener">Colonial Surety Company about</a></li>
         <li><a href="https://colonialsurety.com/surety-bonds/" target="_blank" rel="noopener">Colonial Surety bonds</a></li>
         <li><a href="https://colonialsurety.com/court-fiduciary-bonds/" target="_blank" rel="noopener">Colonial court and fiduciary bonds</a></li>
+        <li><a href="https://surety.org/wp-content/uploads/2025/04/2024-Surety-Top-100-PreliminaryWebsite.pdf" target="_blank" rel="noopener">SFAA Top 100 Writers of Surety Bonds, calendar year 2024 preliminary, April 2025</a></li>
+        <li><a href="https://surety.org/research-resources/research-statistics/" target="_blank" rel="noopener">SFAA research and statistics: Top 100 Writers report is a member download</a></li>
+        <li><a href="https://fiscal.treasury.gov/system/files/files/surety-bonds/list-certified-companies.xlsx" target="_blank" rel="noopener">Treasury certified companies Excel, header dated August 1, 2026</a></li>
+        <li><a href="https://corespecialty.com/about-us/our-ratings/" target="_blank" rel="noopener">Core Specialty ratings, status as of October 9, 2026</a></li>
+        <li><a href="https://news.ambest.com/NewsContent.aspx?altsrc=23&refnum=277934" target="_blank" rel="noopener">AM Best, Core Specialty members affirmed October 8, 2026</a></li>
+        <li><a href="https://ratings.ambest.com/RatingReview.aspx?AltNum=469974&AltSrc=4&ambnum=18214" target="_blank" rel="noopener">AM Best rating review, Western Surety Group, June 22, 2026</a></li>
         <li><a href="https://surety.org/surety-fidelity/what-is-surety/" target="_blank" rel="noopener">Surety &amp; Fidelity Association of America: What is a surety bond?</a></li>
         <li><a href="https://www.youtube.com/watch?v=3QDL7BDiUWA" target="_blank" rel="noopener">NASBP video, What is a surety bond?</a></li>
         <li><a href="/bonds/license-permit/">SuretyResearch license and permit bond bands</a></li>

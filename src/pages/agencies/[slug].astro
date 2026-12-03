@@ -22,9 +22,30 @@ const cats = BOND_CATEGORIES.filter((c) => agency.categories.includes(c.id));
 
 <Layout
   register
-  title={`${agency.name} | SuretyResearch register #${String(agency.rank).padStart(2, '0')}`}
-  description={agency.summary}
+  title={agency.seoTitle ?? `${agency.name} | SuretyResearch register #${String(agency.rank).padStart(2, '0')}`}
+  description={agency.seoDescription ?? agency.summary}
+  dateModified={agency.pageUpdated}
+  updatedLabel={agency.pageUpdatedLabel}
 >
+  {agency.faqs && agency.faqs.length > 0 && (
+    <Fragment slot="head">
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: agency.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.a.replace(/<[^>]+>/g, ""),
+            },
+          })),
+        })}
+      />
+    </Fragment>
+  )}
   <section class="page-hero">
     <div class="wrap">
       <p class="kicker">
@@ -146,6 +167,20 @@ const cats = BOND_CATEGORIES.filter((c) => agency.categories.includes(c.id));
         <p style="margin-top:18px;color:var(--ink-2)">
           Typical desks: {agency.audiences.join(' · ')}
         </p>
+      )}
+
+      {agency.faqs && agency.faqs.length > 0 && (
+        <>
+          <h2 class="serif" style="margin:28px 0 10px;font-size:1.3rem">FAQ</h2>
+          <div class="faq-stack">
+            {agency.faqs.map((faq) => (
+              <details class="faq-item">
+                <summary class="faq-q">{faq.q}<span aria-hidden="true">+</span></summary>
+                <div class="faq-a" set:html={faq.a} />
+              </details>
+            ))}
+          </div>
+        </>
       )}
 
       <h2 class="serif" style="margin:28px 0 10px;font-size:1.3rem">Sources</h2>

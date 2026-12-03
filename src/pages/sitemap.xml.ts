@@ -34,7 +34,13 @@ export function GET() {
     "/states/nebraska/",
   ];
   const lastmodByPath: Record<string, string> = {
-    "/guides/best-surety-bond-companies/": "2026-10-13",
+    "/guides/best-surety-bond-companies/": "2026-12-03",
+    "/agencies/": "2026-12-03",
+    "/agencies/american-surety-company/": "2026-12-03",
+    "/agencies/merchants-bonding/": "2026-12-03",
+    "/guides/how-to-find-a-surety-bond-agency/": "2026-12-03",
+    "/guides/how-surety-bonds-work/": "2026-12-03",
+    "/guides/": "2026-12-03",
     "/privacy/": "2026-10-19",
     "/terms/": "2026-10-19",
     "/bonds/contract/": "2026-11-07",
