@@ -12,3 +12,11 @@
 /ef21d857c04be8f48fb8edcb906c4efa.txt
   Content-Type: text/plain; charset=utf-8
   X-Content-Type-Options: nosniff
+
+# The not-found document is a real file, so /404 is served as 200.
+# Keep it out of the index. Unknown URLs still use this file with status 404.
+/404
+  X-Robots-Tag: noindex
+
+/404.html
+  X-Robots-Tag: noindex
