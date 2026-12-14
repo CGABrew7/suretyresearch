@@ -12,3 +12,15 @@
 /ef21d857c04be8f48fb8edcb906c4efa.txt
   Content-Type: text/plain; charset=utf-8
   X-Content-Type-Options: nosniff
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/logo-lockup-112.webp
+  Cache-Control: public, max-age=2592000
+
+/logo-lockup-128.webp
+  Cache-Control: public, max-age=2592000
