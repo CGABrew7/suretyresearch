@@ -12,3 +12,10 @@
 /ef21d857c04be8f48fb8edcb906c4efa.txt
   Content-Type: text/plain; charset=utf-8
   X-Content-Type-Options: nosniff
+
+# functions/404.js returns these paths as 404. This header covers a static fallback.
+/404
+  X-Robots-Tag: noindex
+
+/404.html
+  X-Robots-Tag: noindex

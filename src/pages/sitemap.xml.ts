@@ -47,7 +47,8 @@ export function GET() {
     "/states/arizona/": "2026-11-07",
     "/states/nebraska/": "2026-11-07",
   };
-  const unique = [...new Set(urls)];
+  // /404 is the not-found page. It stays out of the sitemap.
+  const unique = [...new Set(urls)].filter((path) => path !== "/404" && path !== "/404/");
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${unique
