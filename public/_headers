@@ -13,8 +13,7 @@
   Content-Type: text/plain; charset=utf-8
   X-Content-Type-Options: nosniff
 
-# The not-found document is a real file, so /404 is served as 200.
-# Keep it out of the index. Unknown URLs still use this file with status 404.
+# functions/404.js returns these paths as 404. This header covers a static fallback.
 /404
   X-Robots-Tag: noindex
 
