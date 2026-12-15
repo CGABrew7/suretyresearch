@@ -41,6 +41,8 @@ const isMortgage = id === 'mortgage-broker';
 const isContract = id === 'contract' && isCategoryPage;
 
 const CONTRACT_UPDATED = '2026-11-07';
+const CONTRACTOR_UPDATED = '2026-12-15';
+const isContractor = id === 'contractor' && !!bond;
 
 const contractAnswer =
   'A contract surety bond is the bid bond, performance bond, or payment bond on a construction contract. The Surety & Fidelity Association of America describes those three forms as the bonds that show the contractor can complete the work and pay subcontractors, suppliers, and other workers. Before a federal contract of more than $100,000 is awarded for construction, alteration, or repair of a public building or public work, 40 U.S.C. § 3131 requires a performance bond and a payment bond.';
@@ -240,8 +242,8 @@ const citationSources = citation ? sourcesById(citation.sourceIds) : [];
   register
   title={title}
   description={description}
-  dateModified={isMortgage ? MORTGAGE_UPDATED : isContract ? CONTRACT_UPDATED : undefined}
-  updatedLabel={isMortgage ? 'November 23, 2026' : isContract ? 'November 7, 2026' : undefined}
+  dateModified={isMortgage ? MORTGAGE_UPDATED : isContract ? CONTRACT_UPDATED : isContractor ? CONTRACTOR_UPDATED : undefined}
+  updatedLabel={isMortgage ? 'November 23, 2026' : isContract ? 'November 7, 2026' : isContractor ? 'December 15, 2026' : undefined}
 >
   {(isMortgage || isContract) && (
     <Fragment slot="head">
@@ -429,6 +431,20 @@ const citationSources = citation ? sourcesById(citation.sourceIds) : [];
                     <li><a href={source.url} target="_blank" rel="noopener">{source.label}</a></li>
                   ))}
                 </ul>
+              </>
+            )}
+            {isContractor && (
+              <>
+                <h2 id="contractor-bad-credit">Contractor bond with bad credit</h2>
+                <p>
+                  A low score can usually still get a contractor license bond, at a higher price. Bonds Express says that for most license bonds, approval rates are high even with poor credit, because the surety can price the risk into a higher premium of 3 to 10 percent of the bond amount. On this page's own cost bands below, a fair score (600 to 679) runs 5 to 8 percent, and a score below 600 runs 8 to 15 percent.
+                </p>
+                <p>
+                  The SBA Surety Bond Guarantee program is for contract bonds, not the license bond. The SBA says it guarantees bid, payment, performance, and ancillary bonds, and does not guarantee commercial bonds, which it describes as the bonds government agencies require so that laws and regulations are followed. The applicant must still meet the surety company's credit, capacity, and character requirements. See <a href="/bonds/contract/">contract surety bonds</a> for the bid, performance, and payment forms.
+                </p>
+                <p>
+                  Next: <a href="/guides/credit-score-impact/">how a credit score changes a surety premium</a>, or <a href="/agencies/">open the register</a> to find an agency. Sources, read December 15, 2026: <a href="https://www.bondsexpress.com/bad-credit-bonds/surety-bond-approval-with-bad-credit/" target="_blank" rel="noopener">Bonds Express, surety bond approval with bad credit, posted May 22, 2026</a> and <a href="https://www.sba.gov/funding-programs/surety-bonds" target="_blank" rel="noopener">SBA, surety bonds</a>.
+                </p>
               </>
             )}
             <h2>Cost bands by credit</h2>
