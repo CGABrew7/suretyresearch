@@ -13,6 +13,13 @@
   Content-Type: text/plain; charset=utf-8
   X-Content-Type-Options: nosniff
 
+# functions/404.js returns these paths as 404. This header covers a static fallback.
+/404
+  X-Robots-Tag: noindex
+
+/404.html
+  X-Robots-Tag: noindex
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
