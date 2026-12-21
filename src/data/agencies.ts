@@ -807,10 +807,12 @@ export const AGENCIES: AgencyRecord[] = [
     kind: "carrier",
     tagline: "National mutual: contract and commercial via agents; CBIC heritage in contract",
     summary:
-      "Nationwide writes surety and fidelity through its agency force. Contractors Bonding and Insurance Company (CBIC) is the well-known contract-surety specialist inside the Nationwide family. We list the group as a carrier market, not as a retail bond shop.",
+      "Nationwide Surety and Fidelity writes license and permit, contract, and commercial surety bonds through its agency force. Contractors Bonding and Insurance Company (CBIC) is the contract-surety specialist in the Nationwide family. Ask an agent whether Nationwide or CBIC will sign the bond, then request a quote.",
     detail: [
-      "Ask your agent whether the paper is Nationwide or CBIC; the form and underwriting desk can differ.",
-      "No AM Best figure is shown here because we did not capture Nationwide’s current surety-entity rating page in this pass.",
+      "Ask your agent whether the paper is Nationwide or CBIC. The form and underwriting desk can differ.",
+      "This file lists the group as a carrier market. Nationwide writes through appointed agents. It is not a retail bond shop with a public checkout.",
+      "No AM Best figure is shown here because this file does not cite Nationwide's current surety-entity rating page.",
+      "Compare other writers on the <a href=\"/guides/best-surety-bond-companies/\">surety company ratings shortlist</a>. The lookup for agencies and carriers is the <a href=\"/agencies/\">agency register</a>. Call steps are in <a href=\"/guides/how-to-find-a-surety-bond-agency/\">how to find a surety bond agency</a>. License and permit cost bands are on the <a href=\"/bonds/license-permit/\">license and permit bond guide</a>.",
     ],
     hqCity: "Columbus",
     hqState: "OH",
@@ -829,8 +831,42 @@ export const AGENCIES: AgencyRecord[] = [
         asOf: SIGNAL_AS_OF,
       },
     ],
-    sources: [{ label: "Nationwide", url: "https://www.nationwide.com" }],
+    sources: [
+      { label: "Nationwide", url: "https://www.nationwide.com" },
+      { label: "Nationwide surety products", url: "https://www.nationwide.com/business/insurance/management-liability-specialty/products/surety/" },
+    ],
     notes: ["AM Best omitted pending a first-party citation for the surety-writing entity."],
+    seoTitle: "Nationwide Surety Bonds: Agents and CBIC | SuretyResearch",
+    seoDescription:
+      "Nationwide Surety writes license, contract, and commercial bonds through agents. CBIC is the Nationwide contract specialist. Ask an agent for a quote.",
+    pageUpdated: "2026-12-21",
+    pageUpdatedLabel: "December 21, 2026",
+    faqs: [
+      {
+        q: "What is Nationwide Surety?",
+        a: "Nationwide Surety and Fidelity is the Nationwide carrier market for surety and fidelity bonds. This register lists the group as a carrier. Bonds are written through the agency force. Headquarters on this file is Columbus, Ohio.",
+      },
+      {
+        q: "What bonds does Nationwide Surety write?",
+        a: "This file lists license and permit, contract, and commercial series. Typical desks are independent agents, contractors, and farm and commercial accounts. Confirm the form with the agent before you treat a series as available.",
+      },
+      {
+        q: "What is CBIC?",
+        a: "Contractors Bonding and Insurance Company (CBIC) is the contract-surety specialist in the Nationwide family. Ask the agent whether the paper is Nationwide or CBIC, because the form and underwriting desk can differ.",
+      },
+      {
+        q: "Can I buy a Nationwide surety bond online?",
+        a: "This file lists Nationwide as a carrier market, not as a retail bond shop. Placement goes through an agent. The call steps are in the <a href=\"/guides/how-to-find-a-surety-bond-agency/\">surety bond agency guide</a>.",
+      },
+      {
+        q: "How do I get a Nationwide surety bond quote?",
+        a: "Name the bond, the face amount, and the state, then ask an agent for a quote. Ask whether Nationwide or CBIC will sign. Use the <a href=\"/contact/\">contact page</a> if you want this register to match the bond to a desk.",
+      },
+      {
+        q: "Does this file show a Nationwide AM Best rating?",
+        a: "No. This file does not cite Nationwide's current surety-entity rating page, so no AM Best figure is printed here.",
+      },
+    ],
   },
   {
     slug: "nfp-surety",
