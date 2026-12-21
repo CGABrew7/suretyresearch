@@ -76,6 +76,11 @@ const agencies = filterAgencies({ category: (isCategoryPage ? id : category?.id)
 
 const MORTGAGE_UPDATED = '2026-11-23';
 
+const mortgageQuestion = 'How much does a $50,000 mortgage broker bond cost per year?';
+
+const mortgageLead =
+  'A $50,000 mortgage broker bond costs about $375 to $1,500 a year with strong credit.';
+
 const mortgageAnswer =
   'Jet Insurance Company publishes a $250 annual premium at a flat 0.5% preferred-tier rate for a $50,000 mortgage license bond, and that page includes mortgage broker bonds. Lance Surety Bonds publishes 1% to 3% and $500 to $1,500 a year above a score of 700, 3% to 5% and $1,500 to $2,500 a year for a score from 600 to 699, and 5% to 10% and $2,500 to $5,000 a year at a score of 599 or below, on its $50,000 residential mortgage broker bond at a loan volume of $5,000,001 to $20,000,000. Bryant Surety Bonds publishes 0.75% to 3%, roughly $375 to $1,500 a year, for strong personal credit on a $50,000 bond. GroupLeader publishes 0.75% to 1.5% for excellent credit (700+), with a $50,000 example that might cost $375 to $750 a year, and 1.5% to 3% for average credit (650 to 699), with a $50,000 example that might cost $750 to $1,500 a year. Bonds Express publishes 1% to 3% and $500 to $1,500 a year for good credit on a $50,000 mortgage broker bond, and up to 10% and $2,500 to $5,000 a year for bad credit. The Bond Experts publishes 1% to 3% and $500 to $1,500 a year for excellent credit (700+), 3% to 5% and $1,500 to $2,500 a year for good credit (650 to 699), and 5% to 10% and $2,500 to $5,000 a year for fair credit (600 to 649). The required bond amount varies by state.';
 
@@ -193,7 +198,7 @@ const mortgageFaqSchema = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'How much does a $50,000 mortgage broker bond cost per year?',
+      name: mortgageQuestion,
       acceptedAnswer: {
         '@type': 'Answer',
         text: mortgageAnswer,
@@ -219,7 +224,7 @@ const contractFaqSchema = {
 };
 
 const title = isMortgage
-  ? 'Mortgage Broker Bond | SuretyResearch'
+  ? `${mortgageQuestion} | SuretyResearch`
   : isContract
     ? 'Contract surety bonds | SuretyResearch'
     : isCategoryPage && category
@@ -253,10 +258,10 @@ const citationSources = citation ? sourcesById(citation.sourceIds) : [];
   <section class="page-hero">
     <div class="wrap">
       <p class="kicker">{category ? `${category.ledger} · ${category.name}` : 'Bond form'}</p>
-      <h1>{isContract ? 'Contract surety bonds' : isCategoryPage && category ? category.name : bond?.name}</h1>
+      <h1>{isMortgage ? mortgageQuestion : isContract ? 'Contract surety bonds' : isCategoryPage && category ? category.name : bond?.name}</h1>
       <p>
         {isMortgage
-          ? mortgageAnswer
+          ? mortgageLead
           : isContract
             ? contractAnswer
             : citation
@@ -327,7 +332,7 @@ const citationSources = citation ? sourcesById(citation.sourceIds) : [];
       {bond && isMortgage && (
         <>
           <div class="prose" style="margin-bottom:32px">
-            <h2>How much does a $50,000 mortgage broker bond cost per year?</h2>
+            <h2>{mortgageQuestion}</h2>
             <p>
               Each row is a credit tier whose source prints both a premium rate and an annual premium for a $50,000 bond. A tier is left out when that page does not print both figures.
             </p>
@@ -390,7 +395,7 @@ const citationSources = citation ? sourcesById(citation.sourceIds) : [];
             <h2>FAQ</h2>
             <div class="faq-stack">
               <details class="faq-item">
-                <summary class="faq-q">How much does a $50,000 mortgage broker bond cost per year?<span aria-hidden="true">+</span></summary>
+                <summary class="faq-q">{mortgageQuestion}<span aria-hidden="true">+</span></summary>
                 <div class="faq-a"><p>{mortgageAnswer}</p></div>
               </details>
             </div>
