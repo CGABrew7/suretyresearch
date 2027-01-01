@@ -1,20 +1,137 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/register.css';
+
 import AuthorBio from '../components/AuthorBio.astro';
 import { SITE } from '../data/site';
 import { PRIMARY_SOURCES } from '../data/sources';
+
+const aboutFaqs = [
+  {
+    "q": "What does SuretyResearch publish?",
+    "a": "SuretyResearch publishes agency files, bond guides, and carrier comparisons, and it prints the public signal used to order every file."
+  },
+  {
+    "q": "Who is the SuretyResearch register for?",
+    "a": "The register is for mortgage, insurance, and contractor professionals who need to know which desk will write a license, contract, commercial, or court bond."
+  },
+  {
+    "q": "How is the SuretyResearch register ordered?",
+    "a": "Every name is sorted by the public-signal score printed on its card, including the Cornerstone Network Preferred Partner."
+  },
+  {
+    "q": "Where do the figures on SuretyResearch guides come from?",
+    "a": "A dollar amount or a legal threshold on a guide is taken from the source linked beside it: a statute, an insurance department, U.S. Treasury Circular 570, or the Surety & Fidelity Association of America."
+  },
+  {
+    "q": "Who writes the SuretyResearch byline?",
+    "a": "The byline is SuretyResearch. Guides and agency files are published under that name."
+  }
+];
+
+const aboutFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does SuretyResearch publish?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SuretyResearch publishes agency files, bond guides, and carrier comparisons, and it prints the public signal used to order every file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is the SuretyResearch register for?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The register is for mortgage, insurance, and contractor professionals who need to know which desk will write a license, contract, commercial, or court bond."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the SuretyResearch register ordered?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every name is sorted by the public-signal score printed on its card, including the Cornerstone Network Preferred Partner."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do the figures on SuretyResearch guides come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A dollar amount or a legal threshold on a guide is taken from the source linked beside it: a statute, an insurance department, U.S. Treasury Circular 570, or the Surety & Fidelity Association of America."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who writes the SuretyResearch byline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The byline is SuretyResearch. Guides and agency files are published under that name."
+      }
+    }
+  ]
+};
 ---
+<style>
+  @media (min-width: 900px) {
+    body.sr-register .page-hero > .wrap > p.about-opening {
+      grid-column: 2 / -1;
+      grid-row: 2;
+    }
+    body.sr-register .page-hero > .wrap > .about-keyfacts-title {
+      grid-column: 2 / -1;
+      grid-row: 3;
+    }
+    body.sr-register .page-hero > .wrap > .about-keyfacts {
+      grid-column: 2 / -1;
+      grid-row: 4;
+    }
+    body.sr-register .page-hero > .wrap > p:not(.kicker):not(.dates):not(.about-opening):not(:has(.btn)) {
+      grid-column: 2 / -1;
+      grid-row: 5;
+    }
+    body.sr-register .page-hero > .wrap > :global(.author-bio) {
+      grid-column: 2 / -1;
+      grid-row: 6;
+    }
+  }
+  .about-keyfacts-title {
+    margin: 8px 0 0;
+  }
+</style>
 
 <Layout
   register
   title="About | SuretyResearch"
   description="SuretyResearch is the editorial byline on this surety register. The preferred desk is Integrity First Insurance."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutFaqSchema)} />
+  </Fragment>
   <section class="page-hero">
     <div class="wrap">
       <p class="kicker">About the desk</p>
       <h1>SuretyResearch writes the register.</h1>
+      <p class="about-opening">
+        SuretyResearch publishes a sourced register of surety bond agencies and carriers for mortgage, insurance, and contractor professionals.
+      </p>
+      <h2 class="about-keyfacts-title">Key Facts</h2>
+      <div class="table-scroll about-keyfacts">
+        <table class="table">
+          <tbody>
+            <tr><th scope="row">Publishes</th><td>Agency files, bond guides, and carrier comparisons</td></tr>
+            <tr><th scope="row">Readers</th><td>Mortgage, insurance, and contractor professionals</td></tr>
+            <tr><th scope="row">Bond series</th><td>License, contract, commercial, and court bonds</td></tr>
+            <tr><th scope="row">Order</th><td>The public-signal score printed on each card</td></tr>
+            <tr><th scope="row">Sources for figures</th><td>A statute, an insurance department, U.S. Treasury Circular 570, or the Surety &amp; Fidelity Association of America</td></tr>
+            <tr><th scope="row">Signal dates</th><td>Stamped August 23, 2026 on the cards</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>
         SuretyResearch is the editorial byline on the agency files, bond guides, and carrier comparisons on this site. Integrity First Insurance, the Cornerstone Network Preferred Partner, is the placement desk and is scored like every other file.
       </p>
@@ -81,6 +198,17 @@ import { PRIMARY_SOURCES } from '../data/sources';
           </dl>
         </div>
       </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Frequently asked questions</h2>
+      {aboutFaqs.map((faq) => (
+        <>
+          <h3>{faq.q}</h3>
+          <p>{faq.a}</p>
+        </>
+      ))}
     </div>
   </section>
 </Layout>
